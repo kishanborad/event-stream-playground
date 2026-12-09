@@ -23,12 +23,30 @@ The center canvas shows an animated node graph with colored particles flowing al
 | Crash & Rebalance | Consumer crashes at 10s, partitions rebalance, recovers at 20s |
 | Retry & DLQ | 30% failure rate -- watch retries and dead letters accumulate |
 
+## Requirements
+
+- Node.js 20 and npm. CI uses Node 20. Install with `npm ci`, which
+  follows `package-lock.json`.
+- Python 3.9 or later for the engine in `python/`.
+  `python/setup.py` requires Python 3.9 or later, CI tests Python
+  3.12, and the Dockerfile builds on `python:3.12-slim`.
+- Python packages, from `python/requirements.txt`:
+  websockets 12.0 or later, aiohttp 3.9.0 or later. Test extras:
+  pytest 7.0.0 or later, pytest-asyncio 0.23.0 or later,
+  pytest-cov 4.0.0 or later.
+- Frontend packages, from `package.json`: React and React DOM 18.3.1,
+  Monaco Editor (`@monaco-editor/react`) 4.6.0, Vite 5.4.8,
+  TypeScript 5.5.3, Tailwind CSS 3.4.12, Vitest 2.1.1.
+- Docker is optional, only for the container path (`Dockerfile`,
+  `docker-compose.yml`). The Dockerfile exposes ports 8080 and 8765
+  for SSE and WebSocket modes.
+
 ## Getting started
 
 ```bash
 git clone https://github.com/kishanborad/event-stream-playground.git
 cd event-stream-playground
-npm install
+npm ci
 npm run dev
 ```
 

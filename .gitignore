@@ -1,6 +1,7 @@
 node_modules
 dist
 .DS_Store
+Thumbs.db
 *.local
 .env
 .env.*
@@ -8,14 +9,25 @@ coverage
 *.tsbuildinfo
 .superpowers
 
+# Logs
+*.log
+logs/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.pyo
 .pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
+.hypothesis/
 .venv/
 venv/
 *.egg-info/
@@ -32,3 +44,6 @@ python/test-results.xml
 python/tests/__pycache__/
 stream-report.html
 load-report.json
+
+# Cache
+.cache/
